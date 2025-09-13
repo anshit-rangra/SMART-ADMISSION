@@ -1,0 +1,49 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id       String  @id @default(cuid())
+  username String  @unique
+  password String
+}
+
+
+
+model Student {
+  id               String    @id @default(uuid())
+  course           String?
+  branch           String?
+  department       String?
+  admissionType    String?
+  studentName      String?
+  fatherName       String?
+  motherName       String?
+  rollNo           String?   @unique
+  currentSemester  String?
+  session          String?
+  admissionStatus  String?
+  studentMobile    String?
+  fatherMobile     String?
+  motherMobile     String?
+  address          String?
+  category         String?
+  gender           String?
+  district         String?
+  state            String?
+  email            String?   @unique
+  bloodGroup       String?
+  dob              String?
+  dateOfAdmission  String?
+  teamMember       String?
+  remarks          String?
+  createdAt        DateTime? @default(now())
+}
